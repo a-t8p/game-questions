@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%232d1b4e'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='%23e0aaff'%3E⚔%3C/text%3E%3C/svg%3E">
-<title>スラモン 試験報酬シミュレーター V2</title>
+<title>あじたまシミュレーター</title>
 <style>
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 15px;
   background: #2d1b4e;
   color: #eee;
 }
 h1 { text-align: center; color: #e0aaff; }
-h2 { margin-top: 0; }
+h2 { margin-top: 0; color: #e0aaff; }
 .card {
   background: #3d2a5c;
   border-radius: 12px;
@@ -38,9 +38,9 @@ h2 { margin-top: 0; }
   flex-wrap: wrap;
   margin: 8px 0;
 }
-.control span:first-child { min-width: 90px; }
+.control span:first-child { min-width: 80px; }
 .value {
-  min-width: 45px;
+  min-width: 40px;
   text-align: center;
   font-size: 22px;
   font-weight: bold;
@@ -61,77 +61,233 @@ button {
 .yellow-btn {
   background: #ffd700 !important;
   color: #000 !important;
-  width: 60px !important;
-  height: 48px !important;
+  width: 56px !important;
+  height: 46px !important;
+  font-size: 15px !important;
 }
 .skill-btn {
   background: #ffb500 !important;
   color: #000 !important;
-  width: 72px !important;
-  height: 48px !important;
-  font-size: 14px;
+  width: 70px !important;
+  height: 46px !important;
+  font-size: 13px;
 }
 .base-status { background: #a8d8ea; color: #1a3a4a; }
 .base-status h2 { color: #1a3a4a; }
 .base-status input {
-  width: 80px;
+  width: 70px;
   text-align: center;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: bold;
   border-radius: 6px;
   border: 1px solid #7ec8e0;
   background: #e8f6fa;
+  color: #1a3a4a;
 }
 .result {
   margin-top: 10px;
   padding: 12px;
   border-radius: 8px;
   background: #3a2758;
-  line-height: 1.5;
+  line-height: 1.6;
   font-family: monospace;
   white-space: pre-wrap;
+  font-size: 14px;
 }
 .power-box {
-  margin-top: 10px;
-  padding: 12px;
+  margin-top: 8px;
+  padding: 10px;
   background: #ffe4e6;
   color: #7c3aed;
   border-radius: 8px;
   font-weight: bold;
   text-align: center;
-  font-size: 1.1em;
 }
 .return-btn {
   display: inline-block;
   padding: 10px 20px;
   background: #c084fc;
   color: #000;
-  text-decoration: none;
+  border: none;
   border-radius: 8px;
   font-weight: bold;
   font-size: 16px;
-  font-family: inherit;
+  cursor: pointer;
 }
-.note { font-size: 14px; color: #ccc; margin-top: 10px; }
+.note { font-size: 13px; color: #ccc; margin-top: 10px; }
 .grid-two {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 12px;
 }
 @media (max-width: 768px) {
-  body { padding: 10px; }
   .grid-two { grid-template-columns: 1fr; }
-  .control { gap: 5px; }
-  .control span:first-child { min-width: 70px; }
-  .skill-btn { width: 64px !important; font-size: 12px; }
+  .control span:first-child { min-width: 60px; }
 }
+
+/* === 紫陽花テーマ：ボタン === */
+button {
+  border: 1px solid rgba(255,255,255,.58);
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow: 0 3px 8px rgba(24, 22, 65, .22),
+              inset 0 1px 0 rgba(255,255,255,.55);
+  transition: transform .14s ease, filter .14s ease, box-shadow .14s ease;
+}
+button:hover {
+  filter: brightness(1.08) saturate(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(24, 22, 65, .28),
+              inset 0 1px 0 rgba(255,255,255,.7);
+}
+button:active {
+  transform: translateY(1px) scale(.97);
+  box-shadow: inset 0 2px 5px rgba(24, 22, 65, .2);
+}
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* 通常の増減ボタン：青〜藤色の花びら */
+.control button:not(.yellow-btn):not(.skill-btn):not(.return-btn) {
+  background: linear-gradient(145deg, #d9e8ff 0%, #b9c8f4 48%, #d8c8f1 100%);
+  color: #34345f;
+  border-color: #eef2ff;
+}
+
+/* ↑設定：水色・青紫・薄桃の花色 */
+.yellow-btn {
+  background: linear-gradient(145deg, #c8e8f5 0%, #b8c7f5 52%, #e5c8ec 100%) !important;
+  color: #34345f !important;
+  border: 1px solid #f4efff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 8px rgba(43, 53, 105, .24),
+              inset 0 1px 0 rgba(255,255,255,.75) !important;
+}
+
+/* 心得ボタン：紫陽花の濃い花色 */
+.skill-btn {
+  background: linear-gradient(145deg, #b7b8ed 0%, #c9aee7 55%, #e6bddd 100%) !important;
+  color: #382d62 !important;
+  border: 1px solid #f5eaff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 3px 8px rgba(43, 35, 91, .25),
+              inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+
+/* ページ移動・リセット：花房をイメージしたアクセント */
+.return-btn,
+button[onclick="resetSkills()"] {
+  background: linear-gradient(120deg, #9ebfe9 0%, #b9a9e3 52%, #d9a9d2 100%) !important;
+  color: #29264f !important;
+  border: 1px solid #f2eaff !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 10px rgba(26, 22, 69, .28),
+              inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+
+
+/* === 読みやすさ改善：紫陽花の明るい配色 === */
+body {
+  background: linear-gradient(145deg, #e8f0fb 0%, #eee9f8 52%, #f8edf5 100%) !important;
+  color: #28344f !important;
+  padding: 18px;
+}
+h1, h2, .exam-section h3 { color: #465b86 !important; }
+.card {
+  background: rgba(255,255,255,.96) !important;
+  border: 1px solid #cbd6ed !important;
+  box-shadow: 0 4px 14px rgba(68,79,125,.10);
+}
+.exam-section { background: #f0f3fb !important; border: 1px solid #cbd4eb !important; }
+.base-status {
+  background: #e0eff8 !important;
+  color: #263e56 !important;
+  border: 1px solid #b7d6e8 !important;
+}
+.base-status h2 { color: #365c78 !important; }
+.base-status input {
+  background: #fff !important; color: #263e56 !important;
+  border: 1px solid #a9c9dc !important;
+}
+.control { row-gap: 10px; column-gap: 9px; }
+.control span:first-child { color: #405477; font-weight: 650; }
+.value { color: #51477e !important; }
+.result {
+  background: #f0eef8 !important; color: #30364f !important;
+  border: 1px solid #d9d4eb; line-height: 1.8;
+}
+.power-box { background: #f7e8f3 !important; color: #59416f !important; border: 1px solid #e7cbe2; }
+.note { color: #48536d !important; line-height: 1.8; }
+
+/* 心得ボタンは↑設定の下に独立した段として配置 */
+.skill-break { display: block; flex: 0 0 100%; width: 100%; height: 0; }
+.control:has(.skill-break) .skill-btn { margin-top: 2px; }
+.control button { min-width: 42px; min-height: 42px; font-weight: 750; }
+.yellow-btn, .skill-btn { min-width: 58px !important; min-height: 42px !important; font-size: 14px !important; }
+.skill-btn { min-width: 66px !important; }
+.return-btn { min-height: 44px; }
+@media (max-width: 520px) {
+  body { padding: 10px; }
+  .card { padding: 13px; }
+  .control span:first-child { min-width: 64px; }
+  .skill-btn { flex: 1 1 auto; }
+}
+
+
+/* === あじたま：散りばめた紫陽花の花飾り === */
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: #edf0fb !important;
+  background-image:
+    radial-gradient(circle at 7% 8%, rgba(146,164,224,.22) 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 17%, rgba(205,160,211,.22) 0 2px, transparent 3px),
+    radial-gradient(circle at 5% 48%, rgba(150,190,222,.20) 0 2px, transparent 3px),
+    radial-gradient(circle at 95% 70%, rgba(202,166,220,.20) 0 2px, transparent 3px),
+    linear-gradient(145deg, #e8f0fb 0%, #eee9f8 52%, #f8edf5 100%) !important;
+}
+body::before,
+body::after {
+  content: "✿  ❀  ✿";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  color: rgba(112,132,194,.34);
+  font-size: clamp(30px, 5vw, 58px);
+  letter-spacing: 8px;
+  line-height: 1.5;
+  text-shadow:
+    10px 12px 0 rgba(173,151,210,.26),
+    22px 28px 0 rgba(163,190,224,.25),
+    34px 5px 0 rgba(220,170,204,.22);
+  white-space: nowrap;
+}
+body::before {
+  top: 8%;
+  left: -18px;
+  transform: rotate(-18deg);
+}
+body::after {
+  right: -22px;
+  bottom: 9%;
+  transform: rotate(18deg);
+  color: rgba(175,145,205,.32);
+  text-shadow:
+    10px 12px 0 rgba(151,177,222,.25),
+    22px 28px 0 rgba(211,165,207,.24),
+    34px 5px 0 rgba(163,190,224,.22);
+}
+
 </style>
 </head>
 <body>
 <div style="text-align:center; margin-bottom:15px;">
-  <button id="returnBtn" class="return-btn" style="border:none; cursor:pointer;">← 選択肢イベント一覧に戻る</button>
+  <button id="returnBtn" class="return-btn">← 選択肢イベント一覧に戻る</button>
 </div>
-<h1>スラモン 試験報酬シミュレーター V2</h1>
+<h1>あじたまシミュレーター</h1>
 
 <div class="card base-status">
   <h2>試験前ステータス</h2>
@@ -172,42 +328,42 @@ button {
 </div>
 
 <div class="card">
-  <h2>加護Lv（1〜18）</h2>
+  <h2>加護Lv（0〜17）</h2>
   <div class="control">
     <span>❤️体力</span>
     <button onclick="changeKago('Hp', -1)">-</button>
-    <span class="value" id="kagoHpDisplay">1</span>
+    <span class="value" id="kagoHpDisplay">8</span>
     <button onclick="changeKago('Hp', 1)">+</button>
     <button onclick="changeKago('Hp', 5)">+5</button>
-    <span>ボーナス <span id="kagoHpBonus">0</span></span>
-    <input type="hidden" id="kagoHp" value="1">
+    <span>ボーナス <span id="kagoHpBonus">8</span></span>
+    <input type="hidden" id="kagoHp" value="8">
   </div>
   <div class="control">
     <span>⚔️力</span>
     <button onclick="changeKago('Atk', -1)">-</button>
-    <span class="value" id="kagoAtkDisplay">1</span>
+    <span class="value" id="kagoAtkDisplay">8</span>
     <button onclick="changeKago('Atk', 1)">+</button>
     <button onclick="changeKago('Atk', 5)">+5</button>
-    <span>ボーナス <span id="kagoAtkBonus">0</span></span>
-    <input type="hidden" id="kagoAtk" value="1">
+    <span>ボーナス <span id="kagoAtkBonus">8</span></span>
+    <input type="hidden" id="kagoAtk" value="8">
   </div>
   <div class="control">
     <span>🛡️守り</span>
     <button onclick="changeKago('Def', -1)">-</button>
-    <span class="value" id="kagoDefDisplay">1</span>
+    <span class="value" id="kagoDefDisplay">8</span>
     <button onclick="changeKago('Def', 1)">+</button>
     <button onclick="changeKago('Def', 5)">+5</button>
-    <span>ボーナス <span id="kagoDefBonus">0</span></span>
-    <input type="hidden" id="kagoDef" value="1">
+    <span>ボーナス <span id="kagoDefBonus">8</span></span>
+    <input type="hidden" id="kagoDef" value="8">
   </div>
   <div class="control">
     <span>💨速さ</span>
     <button onclick="changeKago('Spd', -1)">-</button>
-    <span class="value" id="kagoSpdDisplay">1</span>
+    <span class="value" id="kagoSpdDisplay">8</span>
     <button onclick="changeKago('Spd', 1)">+</button>
     <button onclick="changeKago('Spd', 5)">+5</button>
-    <span>ボーナス <span id="kagoSpdBonus">0</span></span>
-    <input type="hidden" id="kagoSpd" value="1">
+    <span>ボーナス <span id="kagoSpdBonus">8</span></span>
+    <input type="hidden" id="kagoSpd" value="8">
   </div>
   <div id="kagoCost" class="result">計算中...</div>
 </div>
@@ -252,76 +408,82 @@ button {
 </div>
 
 <div class="card">
-  <h2>心得設定</h2>
+  <h2>↑設定（確率変動）＋ 心得</h2>
   <div class="control">
     <span>HP</span>
-    <button class="skill-btn" onclick="setSkill('hpSkill', 1)">心得1</button>
+    <button class="yellow-btn" onclick="changeUp('Hp', -1)">-</button>
+    <span class="value" id="upHpDisplay">0</span>
+    <button class="yellow-btn" onclick="changeUp('Hp', 1)">↑</button>
+    <button class="yellow-btn" onclick="changeUp('Hp', 2)">↑↑</button>
+    <span class="skill-break" aria-hidden="true"></span><button class="skill-btn" onclick="setSkill('hpSkill', 1)">心得1</button>
     <button class="skill-btn" onclick="setSkill('hpSkill', 2)">心得2</button>
     <button class="skill-btn" onclick="setSkill('hpSkill', 3)">心得3</button>
     <span class="value" id="hpSkillDisplay">0</span>
+    <input type="hidden" id="upHp" value="0">
     <input type="hidden" id="hpSkill" value="0">
   </div>
   <div class="control">
     <span>攻撃</span>
-    <button class="skill-btn" onclick="setSkill('atkSkill', 1)">心得1</button>
+    <button class="yellow-btn" onclick="changeUp('Atk', -1)">-</button>
+    <span class="value" id="upAtkDisplay">0</span>
+    <button class="yellow-btn" onclick="changeUp('Atk', 1)">↑</button>
+    <button class="yellow-btn" onclick="changeUp('Atk', 2)">↑↑</button>
+    <span class="skill-break" aria-hidden="true"></span><button class="skill-btn" onclick="setSkill('atkSkill', 1)">心得1</button>
     <button class="skill-btn" onclick="setSkill('atkSkill', 2)">心得2</button>
     <button class="skill-btn" onclick="setSkill('atkSkill', 3)">心得3</button>
     <span class="value" id="atkSkillDisplay">0</span>
+    <input type="hidden" id="upAtk" value="0">
     <input type="hidden" id="atkSkill" value="0">
   </div>
   <div class="control">
     <span>守備</span>
-    <button class="skill-btn" onclick="setSkill('defSkill', 1)">心得1</button>
+    <button class="yellow-btn" onclick="changeUp('Def', -1)">-</button>
+    <span class="value" id="upDefDisplay">0</span>
+    <button class="yellow-btn" onclick="changeUp('Def', 1)">↑</button>
+    <button class="yellow-btn" onclick="changeUp('Def', 2)">↑↑</button>
+    <span class="skill-break" aria-hidden="true"></span><button class="skill-btn" onclick="setSkill('defSkill', 1)">心得1</button>
     <button class="skill-btn" onclick="setSkill('defSkill', 2)">心得2</button>
     <button class="skill-btn" onclick="setSkill('defSkill', 3)">心得3</button>
     <span class="value" id="defSkillDisplay">0</span>
+    <input type="hidden" id="upDef" value="0">
     <input type="hidden" id="defSkill" value="0">
   </div>
   <div class="control">
     <span>素早さ</span>
-    <button class="skill-btn" onclick="setSkill('spdSkill', 1)">心得1</button>
+    <button class="yellow-btn" onclick="changeUp('Spd', -1)">-</button>
+    <span class="value" id="upSpdDisplay">0</span>
+    <button class="yellow-btn" onclick="changeUp('Spd', 1)">↑</button>
+    <button class="yellow-btn" onclick="changeUp('Spd', 2)">↑↑</button>
+    <span class="skill-break" aria-hidden="true"></span><button class="skill-btn" onclick="setSkill('spdSkill', 1)">心得1</button>
     <button class="skill-btn" onclick="setSkill('spdSkill', 2)">心得2</button>
     <button class="skill-btn" onclick="setSkill('spdSkill', 3)">心得3</button>
     <span class="value" id="spdSkillDisplay">0</span>
+    <input type="hidden" id="upSpd" value="0">
     <input type="hidden" id="spdSkill" value="0">
   </div>
-  <div class="control">
-    <span>🔥魔法攻撃</span>
-    <button class="skill-btn" onclick="setSkill('magicAtkSkill', 1)">心得1</button>
-    <button class="skill-btn" onclick="setSkill('magicAtkSkill', 2)">心得2</button>
-    <button class="skill-btn" onclick="setSkill('magicAtkSkill', 3)">心得3</button>
-    <span class="value" id="magicAtkSkillDisplay">0</span>
-    <input type="hidden" id="magicAtkSkill" value="0">
-  </div>
-  <div class="control">
-    <span>🔮魔法防御</span>
-    <button class="skill-btn" onclick="setSkill('magicDefSkill', 1)">心得1</button>
-    <button class="skill-btn" onclick="setSkill('magicDefSkill', 2)">心得2</button>
-    <button class="skill-btn" onclick="setSkill('magicDefSkill', 3)">心得3</button>
-    <span class="value" id="magicDefSkillDisplay">0</span>
-    <input type="hidden" id="magicDefSkill" value="0">
-  </div>
   <div style="text-align:center; margin-top:12px;">
-    <button onclick="resetSkills()" style="background:#ff6b6b; color:#fff; padding:10px 20px; border:none; border-radius:8px; font-weight:bold;">心得リセット</button>
+    <button onclick="resetSkills()" style="background:#ff6b6b; color:#fff; padding:8px 16px; border:none; border-radius:8px; font-weight:bold;">心得リセット</button>
   </div>
 </div>
 
 <div class="note">
-  ※ 加護ボーナスは (Lv - 1)<br>
-  ※ コスト計算はシミュレーター2準拠（ゴールド＋金ぶる）<br>
-  ※ 悪魔祈りは同時に1つの試験のみ有効
+  ※ 固定報酬は HP/攻撃/守備/素早さ 全てに加算<br>
+  ※ ごほうびは確率で1ステータスに追加（上昇上限なし）<br>
+  ※ ↑ / ↑↑ の数で確率が変動します<br>
+  ※ 加護ボーナスはLvにつき+1（最大17）
 </div>
 
 <script>
 const exams = {
-  first: { name: "一次試験", mult: 1, base: [5,5,5,5] },
-  second: { name: "二次試験", mult: 2, base: [7,7,7,7] },
-  final: { name: "最終試験", mult: 3, base: [15,15,15,15] }
+  first: { name: "一次試験", mult: 1, base: [5,5,5,5], max: [22,22,22,22] },
+  second: { name: "二次試験", mult: 2, base: [7,7,7,7], max: [24,24,24,24] },
+  final: { name: "最終試験", mult: 3, base: [15,15,15,15], max: [32,32,32,32] }
 };
+const stats = ["HP", "攻撃", "守備", "素早さ"];
 
 const kagoCosts = [
   0, 100, 500, 1000, 1500, 2000, 3000, 4000, 5000,
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+  1, 2, 3, 4, 5, 6, 7, 8, 9
 ];
 
 function syncBase(type) {
@@ -347,10 +509,26 @@ function changeBase(type, delta) {
 function changeKago(type, delta) {
   const id = "kago" + type;
   const displayId = id + "Display";
-  let lv = parseInt(document.getElementById(id).value) || 1;
-  lv = Math.max(1, Math.min(18, lv + delta));
+  let lv = parseInt(document.getElementById(id).value) || 0;
+  lv = Math.max(0, Math.min(17, lv + delta));
   document.getElementById(id).value = lv;
   document.getElementById(displayId).textContent = lv;
+  updateAll();
+}
+
+function changeUp(type, delta) {
+  const id = "up" + type;
+  const displayId = id + "Display";
+  let up = parseInt(document.getElementById(id).value) || 0;
+  if (delta === 1) {
+    up = (up === 1) ? 0 : 1;
+  } else if (delta === 2) {
+    up = (up === 2) ? 0 : 2;
+  } else {
+    up = Math.max(0, up + delta);
+  }
+  document.getElementById(id).value = up;
+  document.getElementById(displayId).textContent = up;
   updateAll();
 }
 
@@ -377,18 +555,28 @@ function setSkill(id, level) {
 }
 
 function resetSkills() {
-  ["hpSkill", "atkSkill", "defSkill", "spdSkill", "magicAtkSkill", "magicDefSkill"].forEach(id => {
+  ["hpSkill", "atkSkill", "defSkill", "spdSkill"].forEach(id => {
     document.getElementById(id).value = 0;
     document.getElementById(id + "Display").textContent = 0;
   });
   updateAll();
 }
 
-function magicBonus(level) {
-  if (level === 1) return 20;
-  if (level === 2) return 35;
-  if (level === 3) return 50;
-  return 0;
+function getProbabilities() {
+  const ups = [
+    parseInt(document.getElementById("upHp").value) || 0,
+    parseInt(document.getElementById("upAtk").value) || 0,
+    parseInt(document.getElementById("upDef").value) || 0,
+    parseInt(document.getElementById("upSpd").value) || 0
+  ];
+  const weights = ups.map(u => {
+    if (u >= 3) return 50;
+    if (u === 2) return 30;
+    if (u === 1) return 15;
+    return 5;
+  });
+  const total = weights.reduce((a, b) => a + b, 0);
+  return weights.map(w => w / total);
 }
 
 function calcKagoCost(lv) {
@@ -403,16 +591,16 @@ function calcKagoCost(lv) {
 
 function updateAll() {
   const kago = [
-    parseInt(document.getElementById("kagoHp").value) || 1,
-    parseInt(document.getElementById("kagoAtk").value) || 1,
-    parseInt(document.getElementById("kagoDef").value) || 1,
-    parseInt(document.getElementById("kagoSpd").value) || 1
+    parseInt(document.getElementById("kagoHp").value) || 0,
+    parseInt(document.getElementById("kagoAtk").value) || 0,
+    parseInt(document.getElementById("kagoDef").value) || 0,
+    parseInt(document.getElementById("kagoSpd").value) || 0
   ];
 
-  document.getElementById("kagoHpBonus").textContent = kago[0] - 1;
-  document.getElementById("kagoAtkBonus").textContent = kago[1] - 1;
-  document.getElementById("kagoDefBonus").textContent = kago[2] - 1;
-  document.getElementById("kagoSpdBonus").textContent = kago[3] - 1;
+  document.getElementById("kagoHpBonus").textContent = Math.min(kago[0], 17);
+  document.getElementById("kagoAtkBonus").textContent = Math.min(kago[1], 17);
+  document.getElementById("kagoDefBonus").textContent = Math.min(kago[2], 17);
+  document.getElementById("kagoSpdBonus").textContent = Math.min(kago[3], 17);
 
   let totalGold = 0;
   let totalKin = 0;
@@ -427,6 +615,7 @@ function updateAll() {
   costText += `\n合計: ゴールド ${totalGold.toLocaleString()} / 金ぶる ${totalKin}`;
   document.getElementById("kagoCost").textContent = costText;
 
+  const probs = getProbabilities();
   const baseStatus = [
     parseInt(document.getElementById("baseHp").value) || 30,
     parseInt(document.getElementById("baseAtk").value) || 30,
@@ -438,47 +627,51 @@ function updateAll() {
     const exam = exams[key];
     const lv = parseInt(document.getElementById(key + "Lv").value) || 0;
     const bonus = lv * exam.mult;
+    let text = `悪魔祈り ${lv} × ${exam.mult} = ごほうび追加 ${bonus}\n\n`;
 
-    const finalStatus = [];
-    for (let i = 0; i < 4; i++) {
-      const gain = exam.base[i] + bonus + (kago[i] - 1);
-      finalStatus.push(baseStatus[i] + gain);
-    }
+    // 固定報酬（全ステータス共通）
+    text += `【固定報酬】\n`;
+    stats.forEach((s, i) => {
+      const kagoBonus = Math.min(kago[i], 17);
+      const fixed = exam.base[i] + kagoBonus;
+      text += `  ${s}: +${fixed}\n`;
+    });
+
+    text += `\n【ごほうびステータス追加（確率）】\n`;
+    stats.forEach((s, i) => {
+      const kagoBonus = Math.min(kago[i], 17);
+      const fixed = exam.base[i] + kagoBonus;
+      const withBonus = fixed + bonus;
+      const finalStatus = baseStatus[i] + withBonus;
+      const pct = (probs[i] * 100).toFixed(1);
+      text += `  ${s}: ${pct}% → 最終 ${finalStatus} (固定+${fixed} ＋ ごほうび+${bonus})\n`;
+    });
 
     const hpSkill = parseInt(document.getElementById("hpSkill").value) || 0;
     const atkSkill = parseInt(document.getElementById("atkSkill").value) || 0;
     const defSkill = parseInt(document.getElementById("defSkill").value) || 0;
     const spdSkill = parseInt(document.getElementById("spdSkill").value) || 0;
-    const magicAtkSkill = parseInt(document.getElementById("magicAtkSkill").value) || 0;
-    const magicDefSkill = parseInt(document.getElementById("magicDefSkill").value) || 0;
+    const skillBonus = hpSkill * 40 + atkSkill * 35 + defSkill * 25 + spdSkill * 20;
 
-    const finalHp = finalStatus[0] + hpSkill * 10;
-    const finalAtk = finalStatus[1] + atkSkill * 10;
-    const finalDef = finalStatus[2] + defSkill * 10;
-    const finalSpd = finalStatus[3] + spdSkill * 10;
-    const finalMagicAtk = magicBonus(magicAtkSkill);
-    const finalMagicDef = magicBonus(magicDefSkill);
+    // 簡易戦闘力（参考・ごほうびが均等に振られた場合の目安）
+    let statusSum = 0;
+    stats.forEach((s, i) => {
+      const kagoBonus = Math.min(kago[i], 17);
+      const increase = exam.base[i] + kagoBonus + (bonus / 4); // 参考用に均等配分
+      statusSum += baseStatus[i] + increase;
+    });
+    const approxPower = Math.round(statusSum * 1.5 + skillBonus);
+    text += `\n【戦闘力概算（参考）】 約 ${approxPower}`;
 
-    const totalPower = finalHp + finalAtk + finalDef + finalSpd + finalMagicAtk + finalMagicDef;
-    const approxPower = Math.round(totalPower * 1.5);
-
-    document.getElementById(key + "Result").innerHTML = `
-<b>${exam.name}</b><br>
-悪魔祈り ${lv} × ${exam.mult} = ボーナス ${bonus}<br><br>
-HP : ${finalHp}<br>
-攻撃 : ${finalAtk}<br>
-守備 : ${finalDef}<br>
-素早さ : ${finalSpd}<br>
-魔法攻撃 : ${finalMagicAtk}<br>
-魔法防御 : ${finalMagicDef}<br>
-<div class="power-box">概算戦闘力 : ${approxPower}</div>
-`;
+    document.getElementById(key + "Result").innerHTML = text.replace(/\n/g, "<br>").replace(
+      /【戦闘力概算（参考）】 約 (\d+)/,
+      '<div class="power-box">【戦闘力概算（参考）】 約 $1</div>'
+    );
   });
 }
 
 updateAll();
 
-// 動的ページ遷移
 document.getElementById("returnBtn").addEventListener("click", function() {
   window.location.href = "index.html";
 });
