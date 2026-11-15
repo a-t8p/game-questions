@@ -3,1091 +3,485 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%232d1b4e'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='%23e0aaff'%3E⚔%3C/text%3E%3C/svg%3E">
 <title>スラモン 試験報酬シミュレーター V2</title>
-
 <style>
-
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  max-width:1200px;
-  margin:0 auto;
-  padding:15px;
-  background:#2d1b4e;
-  color:#eee;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px;
+  background: #2d1b4e;
+  color: #eee;
 }
-
-h1{
-  text-align:center;
-  color:#e0aaff;
+h1 { text-align: center; color: #e0aaff; }
+h2 { margin-top: 0; }
+.card {
+  background: #3d2a5c;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+  border: 1px solid #5a3d7a;
 }
-
-h2{
-  margin-top:0;
+.exam-section {
+  border: 1px solid #6a4d8a;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #4a3268;
 }
-
-.card{
-  background:#3d2a5c;
-  border-radius:12px;
-  padding:16px;
-  margin-bottom:18px;
-  border:1px solid #5a3d7a;
+.exam-section h3 { margin-top: 0; color: #e0aaff; }
+.control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
 }
-
-.exam-section{
-  border:1px solid #6a4d8a;
-  border-radius:8px;
-  padding:15px;
-  margin-bottom:15px;
-  background:#4a3268;
+.control span:first-child { min-width: 90px; }
+.value {
+  min-width: 45px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #e0aaff;
 }
-
-.exam-section h3{
-  margin-top:0;
-  color:#e0aaff;
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
 }
-
-.control{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:8px 0;
+.control button {
+  width: 40px;
+  height: 40px;
+  background: #c084fc;
+  color: #000;
+  font-size: 18px;
 }
-
-.control span:first-child{
-  min-width:90px;
+.yellow-btn {
+  background: #ffd700 !important;
+  color: #000 !important;
+  width: 60px !important;
+  height: 48px !important;
 }
-
-.value{
-  min-width:45px;
-  text-align:center;
-  font-size:22px;
-  font-weight:bold;
-  color:#e0aaff;
+.skill-btn {
+  background: #ffb500 !important;
+  color: #000 !important;
+  width: 72px !important;
+  height: 48px !important;
+  font-size: 14px;
 }
-
-button{
-  cursor:pointer;
-  border:none;
-  border-radius:6px;
+.base-status { background: #a8d8ea; color: #1a3a4a; }
+.base-status h2 { color: #1a3a4a; }
+.base-status input {
+  width: 80px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 6px;
+  border: 1px solid #7ec8e0;
+  background: #e8f6fa;
 }
-
-.control button{
-  width:40px;
-  height:40px;
-  background:#c084fc;
-  color:#000;
-  font-size:18px;
+.result {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #3a2758;
+  line-height: 1.5;
+  font-family: monospace;
+  white-space: pre-wrap;
 }
-
-.yellow-btn{
-  background:#ffd700 !important;
-  color:#000 !important;
-  width:60px !important;
-  height:48px !important;
+.power-box {
+  margin-top: 10px;
+  padding: 12px;
+  background: #ffe4e6;
+  color: #7c3aed;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.1em;
 }
-
-.skill-btn{
-  background:#ffb500 !important;
-  color:#000 !important;
-  width:72px !important;
-  height:48px !important;
-  font-size:14px;
+.return-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #c084fc;
+  color: #000;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  font-family: inherit;
 }
-
-.base-status{
-  background:#a8d8ea;
-  color:#1a3a4a;
+.note { font-size: 14px; color: #ccc; margin-top: 10px; }
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
-
-.base-status h2{
-  color:#1a3a4a;
+@media (max-width: 768px) {
+  body { padding: 10px; }
+  .grid-two { grid-template-columns: 1fr; }
+  .control { gap: 5px; }
+  .control span:first-child { min-width: 70px; }
+  .skill-btn { width: 64px !important; font-size: 12px; }
 }
-
-.base-status input{
-  width:80px;
-  text-align:center;
-  font-size:22px;
-  font-weight:bold;
-  border-radius:6px;
-  border:1px solid #7ec8e0;
-  background:#e8f6fa;
-}
-
-.result{
-  margin-top:10px;
-  padding:12px;
-  border-radius:8px;
-  background:#3a2758;
-  line-height:1.5;
-}
-
-.power-box{
-  margin-top:10px;
-  padding:12px;
-  background:#ffe4e6;
-  color:#7c3aed;
-  border-radius:8px;
-  font-weight:bold;
-}
-
-.return-btn{
-  display:inline-block;
-  padding:10px 20px;
-  background:#c084fc;
-  color:#000;
-  text-decoration:none;
-  border-radius:8px;
-  font-weight:bold;
-}
-
-.note{
-  font-size:14px;
-  color:#ccc;
-}
-
-.grid-two{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-}
-
-@media (max-width: 768px){
-
-  body{
-    padding:10px;
-  }
-
-  .grid-two{
-    grid-template-columns:1fr;
-  }
-
-  .control{
-    gap:5px;
-  }
-
-  .control span:first-child{
-    min-width:70px;
-  }
-
-  .skill-btn{
-    width:64px !important;
-    font-size:12px;
-  }
-
-}
-
 </style>
 </head>
-
 <body>
-
-<div style="text-align:center;margin-bottom:15px;">
-<a href="index.html" class="return-btn">
-← 選択肢イベント一覧に戻る
-</a>
+<div style="text-align:center; margin-bottom:15px;">
+  <button id="returnBtn" class="return-btn" style="border:none; cursor:pointer;">← 選択肢イベント一覧に戻る</button>
 </div>
+<h1>スラモン 試験報酬シミュレーター V2</h1>
 
-<h1>
-スラモン 試験報酬シミュレーター V2
-</h1>
-
-<!-- 試験前ステータス -->
 <div class="card base-status">
-
-<h2>試験前ステータス</h2>
-
-<div id="baseStatusArea">
-
-<!-- 続きは編集後② -->
-
+  <h2>試験前ステータス</h2>
+  <div class="grid-two">
+    <div class="control">
+      <span>HP</span>
+      <button onclick="changeBase('Hp', -1)">-</button>
+      <input type="number" id="baseHpDisplay" value="30" min="0" max="999" onchange="syncBase('Hp')">
+      <button onclick="changeBase('Hp', 1)">+</button>
+      <button onclick="changeBase('Hp', 5)">+5</button>
+      <input type="hidden" id="baseHp" value="30">
+    </div>
+    <div class="control">
+      <span>攻撃</span>
+      <button onclick="changeBase('Atk', -1)">-</button>
+      <input type="number" id="baseAtkDisplay" value="30" min="0" max="999" onchange="syncBase('Atk')">
+      <button onclick="changeBase('Atk', 1)">+</button>
+      <button onclick="changeBase('Atk', 5)">+5</button>
+      <input type="hidden" id="baseAtk" value="30">
+    </div>
+    <div class="control">
+      <span>守備</span>
+      <button onclick="changeBase('Def', -1)">-</button>
+      <input type="number" id="baseDefDisplay" value="30" min="0" max="999" onchange="syncBase('Def')">
+      <button onclick="changeBase('Def', 1)">+</button>
+      <button onclick="changeBase('Def', 5)">+5</button>
+      <input type="hidden" id="baseDef" value="30">
+    </div>
+    <div class="control">
+      <span>素早さ</span>
+      <button onclick="changeBase('Spd', -1)">-</button>
+      <input type="number" id="baseSpdDisplay" value="30" min="0" max="999" onchange="syncBase('Spd')">
+      <button onclick="changeBase('Spd', 1)">+</button>
+      <button onclick="changeBase('Spd', 5)">+5</button>
+      <input type="hidden" id="baseSpd" value="30">
+    </div>
+  </div>
 </div>
 
-</div>
-<div class="grid-two">
-
-<!-- HP -->
-<div class="control">
-  <span>HP</span>
-
-  <button onclick="changeBase('Hp',-1)">-</button>
-
-  <input
-    type="number"
-    id="baseHpDisplay"
-    value="30"
-    min="0"
-    max="999"
-    onchange="syncBase('Hp')">
-
-  <button onclick="changeBase('Hp',1)">+</button>
-  <button onclick="changeBase('Hp',5)">+5</button>
-
-  <input type="hidden" id="baseHp" value="30">
-</div>
-
-<!-- 攻撃 -->
-<div class="control">
-  <span>攻撃</span>
-
-  <button onclick="changeBase('Atk',-1)">-</button>
-
-  <input
-    type="number"
-    id="baseAtkDisplay"
-    value="30"
-    min="0"
-    max="999"
-    onchange="syncBase('Atk')">
-
-  <button onclick="changeBase('Atk',1)">+</button>
-  <button onclick="changeBase('Atk',5)">+5</button>
-
-  <input type="hidden" id="baseAtk" value="30">
-</div>
-
-<!-- 守備 -->
-<div class="control">
-  <span>守備</span>
-
-  <button onclick="changeBase('Def',-1)">-</button>
-
-  <input
-    type="number"
-    id="baseDefDisplay"
-    value="30"
-    min="0"
-    max="999"
-    onchange="syncBase('Def')">
-
-  <button onclick="changeBase('Def',1)">+</button>
-  <button onclick="changeBase('Def',5)">+5</button>
-
-  <input type="hidden" id="baseDef" value="30">
-</div>
-
-<!-- 素早さ -->
-<div class="control">
-  <span>素早さ</span>
-
-  <button onclick="changeBase('Spd',-1)">-</button>
-
-  <input
-    type="number"
-    id="baseSpdDisplay"
-    value="30"
-    min="0"
-    max="999"
-    onchange="syncBase('Spd')">
-
-  <button onclick="changeBase('Spd',1)">+</button>
-  <button onclick="changeBase('Spd',5)">+5</button>
-
-  <input type="hidden" id="baseSpd" value="30">
-</div>
-
-</div>
-
-</div>
-
-<!-- 加護 -->
 <div class="card">
-
-<h2>加護Lv（1～18）</h2>
-
-<div class="control">
-  <span>❤️体力</span>
-
-  <button onclick="changeKago('Hp',-1)">-</button>
-
-  <span class="value"
-        id="kagoHpDisplay">1</span>
-
-  <button onclick="changeKago('Hp',1)">+</button>
-  <button onclick="changeKago('Hp',5)">+5</button>
-
-  <span>
-    ボーナス
-    <span id="kagoHpBonus">0</span>
-  </span>
-
-  <input type="hidden"
-         id="kagoHp"
-         value="1">
+  <h2>加護Lv（1〜18）</h2>
+  <div class="control">
+    <span>❤️体力</span>
+    <button onclick="changeKago('Hp', -1)">-</button>
+    <span class="value" id="kagoHpDisplay">1</span>
+    <button onclick="changeKago('Hp', 1)">+</button>
+    <button onclick="changeKago('Hp', 5)">+5</button>
+    <span>ボーナス <span id="kagoHpBonus">0</span></span>
+    <input type="hidden" id="kagoHp" value="1">
+  </div>
+  <div class="control">
+    <span>⚔️力</span>
+    <button onclick="changeKago('Atk', -1)">-</button>
+    <span class="value" id="kagoAtkDisplay">1</span>
+    <button onclick="changeKago('Atk', 1)">+</button>
+    <button onclick="changeKago('Atk', 5)">+5</button>
+    <span>ボーナス <span id="kagoAtkBonus">0</span></span>
+    <input type="hidden" id="kagoAtk" value="1">
+  </div>
+  <div class="control">
+    <span>🛡️守り</span>
+    <button onclick="changeKago('Def', -1)">-</button>
+    <span class="value" id="kagoDefDisplay">1</span>
+    <button onclick="changeKago('Def', 1)">+</button>
+    <button onclick="changeKago('Def', 5)">+5</button>
+    <span>ボーナス <span id="kagoDefBonus">0</span></span>
+    <input type="hidden" id="kagoDef" value="1">
+  </div>
+  <div class="control">
+    <span>💨速さ</span>
+    <button onclick="changeKago('Spd', -1)">-</button>
+    <span class="value" id="kagoSpdDisplay">1</span>
+    <button onclick="changeKago('Spd', 1)">+</button>
+    <button onclick="changeKago('Spd', 5)">+5</button>
+    <span>ボーナス <span id="kagoSpdBonus">0</span></span>
+    <input type="hidden" id="kagoSpd" value="1">
+  </div>
+  <div id="kagoCost" class="result">計算中...</div>
 </div>
 
-<div class="control">
-  <span>⚔️力</span>
-
-  <button onclick="changeKago('Atk',-1)">-</button>
-
-  <span class="value"
-        id="kagoAtkDisplay">1</span>
-
-  <button onclick="changeKago('Atk',1)">+</button>
-  <button onclick="changeKago('Atk',5)">+5</button>
-
-  <span>
-    ボーナス
-    <span id="kagoAtkBonus">0</span>
-  </span>
-
-  <input type="hidden"
-         id="kagoAtk"
-         value="1">
-</div>
-
-<div class="control">
-  <span>🛡️守り</span>
-
-  <button onclick="changeKago('Def',-1)">-</button>
-
-  <span class="value"
-        id="kagoDefDisplay">1</span>
-
-  <button onclick="changeKago('Def',1)">+</button>
-  <button onclick="changeKago('Def',5)">+5</button>
-
-  <span>
-    ボーナス
-    <span id="kagoDefBonus">0</span>
-  </span>
-
-  <input type="hidden"
-         id="kagoDef"
-         value="1">
-</div>
-
-<div class="control">
-  <span>💨速さ</span>
-
-  <button onclick="changeKago('Spd',-1)">-</button>
-
-  <span class="value"
-        id="kagoSpdDisplay">1</span>
-
-  <button onclick="changeKago('Spd',1)">+</button>
-  <button onclick="changeKago('Spd',5)">+5</button>
-
-  <span>
-    ボーナス
-    <span id="kagoSpdBonus">0</span>
-  </span>
-
-  <input type="hidden"
-         id="kagoSpd"
-         value="1">
-</div>
-
-<div id="kagoCost"
-     class="result">
-計算中...
-</div>
-
-</div>
-
-<!-- 試験 -->
 <div class="card">
-
-<div class="exam-section">
-
-<h3>一次試験</h3>
-
-<div class="control">
-
-<span>悪魔祈り</span>
-
-<button onclick="changeExamLv('first',-1)">
--
-</button>
-
-<span id="firstLvDisplay"
-      class="value">0</span>
-
-<button onclick="changeExamLv('first',1)">
-+
-</button>
-
-<button onclick="changeExamLv('first',5)">
-+5
-</button>
-
-<input
- type="hidden"
- id="firstLv"
- value="0">
-
+  <div class="exam-section">
+    <h3>一次試験 (vs ハカイオー)</h3>
+    <div class="control">
+      <span>悪魔祈り</span>
+      <button onclick="changeExamLv('first', -1)">-</button>
+      <span class="value" id="firstLvDisplay">0</span>
+      <button onclick="changeExamLv('first', 1)">+</button>
+      <button onclick="changeExamLv('first', 5)">+5</button>
+      <input type="hidden" id="firstLv" value="0">
+    </div>
+    <div id="firstResult" class="result">計算中...</div>
+  </div>
+  <div class="exam-section">
+    <h3>二次試験 (vs ゴジョー)</h3>
+    <div class="control">
+      <span>悪魔祈り</span>
+      <button onclick="changeExamLv('second', -1)">-</button>
+      <span class="value" id="secondLvDisplay">0</span>
+      <button onclick="changeExamLv('second', 1)">+</button>
+      <button onclick="changeExamLv('second', 5)">+5</button>
+      <input type="hidden" id="secondLv" value="0">
+    </div>
+    <div id="secondResult" class="result">計算中...</div>
+  </div>
+  <div class="exam-section">
+    <h3>最終試験 (vs クーゴ)</h3>
+    <div class="control">
+      <span>悪魔祈り</span>
+      <button onclick="changeExamLv('final', -1)">-</button>
+      <span class="value" id="finalLvDisplay">0</span>
+      <button onclick="changeExamLv('final', 1)">+</button>
+      <button onclick="changeExamLv('final', 5)">+5</button>
+      <input type="hidden" id="finalLv" value="0">
+    </div>
+    <div id="finalResult" class="result">計算中...</div>
+  </div>
 </div>
 
-<div id="firstResult"
-     class="result">
-計算中...
-</div>
-
-</div>
-
-<div class="exam-section">
-
-<h3>二次試験</h3>
-
-<div class="control">
-
-<span>悪魔祈り</span>
-
-<button onclick="changeExamLv('second',-1)">
--
-</button>
-
-<span id="secondLvDisplay"
-      class="value">0</span>
-
-<button onclick="changeExamLv('second',1)">
-+
-</button>
-
-<button onclick="changeExamLv('second',5)">
-+5
-</button>
-
-<input
- type="hidden"
- id="secondLv"
- value="0">
-
-</div>
-
-<div id="secondResult"
-     class="result">
-計算中...
-</div>
-
-</div>
-
-<div class="exam-section">
-
-<h3>最終試験</h3>
-
-<div class="control">
-
-<span>悪魔祈り</span>
-
-<button onclick="changeExamLv('final',-1)">
--
-</button>
-
-<span id="finalLvDisplay"
-      class="value">0</span>
-
-<button onclick="changeExamLv('final',1)">
-+
-</button>
-
-<button onclick="changeExamLv('final',5)">
-+5
-</button>
-
-<input
- type="hidden"
- id="finalLv"
- value="0">
-
-</div>
-
-<div id="finalResult"
-     class="result">
-計算中...
-</div>
-
-</div>
-
-</div>
-
-<!-- 心得 -->
 <div class="card">
-
-<h2>心得設定</h2>
-
-<div id="skillArea">
-
-<!-- HP -->
-<div class="control">
-<span>HP</span>
-
-<button class="skill-btn"
-onclick="setSkill('hpSkill',1)">
-心得1
-</button>
-
-<button class="skill-btn"
-onclick="setSkill('hpSkill',2)">
-心得2
-</button>
-
-<button class="skill-btn"
-onclick="setSkill('hpSkill',3)">
-心得3
-</button>
-
-<span id="hpSkillDisplay"
-      class="value">0</span>
-
-<input type="hidden"
-       id="hpSkill"
-       value="0">
-</div>
-
-<!-- 攻撃 -->
-<div class="control">
-<span>攻撃</span>
-
-<button class="skill-btn"
-onclick="setSkill('atkSkill',1)">心得1</button>
-
-<button class="skill-btn"
-onclick="setSkill('atkSkill',2)">心得2</button>
-
-<button class="skill-btn"
-onclick="setSkill('atkSkill',3)">心得3</button>
-
-<span id="atkSkillDisplay"
-      class="value">0</span>
-
-<input type="hidden"
-       id="atkSkill"
-       value="0">
-</div>
-
-<!-- 守備 -->
-<div class="control">
-<span>守備</span>
-
-<button class="skill-btn"
-onclick="setSkill('defSkill',1)">心得1</button>
-
-<button class="skill-btn"
-onclick="setSkill('defSkill',2)">心得2</button>
-
-<button class="skill-btn"
-onclick="setSkill('defSkill',3)">心得3</button>
-
-<span id="defSkillDisplay"
-      class="value">0</span>
-
-<input type="hidden"
-       id="defSkill"
-       value="0">
-</div>
-
-<!-- 素早さ -->
-<div class="control">
-<span>素早さ</span>
-
-<button class="skill-btn"
-onclick="setSkill('spdSkill',1)">心得1</button>
-
-<button class="skill-btn"
-onclick="setSkill('spdSkill',2)">心得2</button>
-
-<button class="skill-btn"
-onclick="setSkill('spdSkill',3)">心得3</button>
-
-<span id="spdSkillDisplay"
-      class="value">0</span>
-
-<input type="hidden"
-       id="spdSkill"
-       value="0">
-</div>
-
-<!-- 魔法攻撃 -->
-<div class="control">
-<span>🔥魔法攻撃</span>
-
-<button class="skill-btn"
-onclick="setSkill('magicAtkSkill',1)">心得1</button>
-
-<button class="skill-btn"
-onclick="setSkill('magicAtkSkill',2)">心得2</button>
-
-<button class="skill-btn"
-onclick="setSkill('magicAtkSkill',3)">心得3</button>
-
-<span id="magicAtkSkillDisplay"
-      class="value">0</span>
-
-<input type="hidden"
-       id="magicAtkSkill"
-       value="0">
-</div>
-
-<!-- 魔法防御 -->
-<div class="control">
-<span>🔮魔法防御</span>
-
-<button class="skill-btn"
-onclick="setSkill('magicDefSkill',1)">心得1</button>
-
-<button class="skill-btn"
-onclick="setSkill('magicDefSkill',2)">心得2</button>
-
-<button class="skill-btn"
-onclick="setSkill('magicDefSkill',3)">心得3</button>
-
-<span id="magicDefSkillDisplay"
-      class="value">0</span>
-
-<input type="hidden"
-       id="magicDefSkill"
-       value="0">
-</div>
-
-</div>
-
+  <h2>心得設定</h2>
+  <div class="control">
+    <span>HP</span>
+    <button class="skill-btn" onclick="setSkill('hpSkill', 1)">心得1</button>
+    <button class="skill-btn" onclick="setSkill('hpSkill', 2)">心得2</button>
+    <button class="skill-btn" onclick="setSkill('hpSkill', 3)">心得3</button>
+    <span class="value" id="hpSkillDisplay">0</span>
+    <input type="hidden" id="hpSkill" value="0">
+  </div>
+  <div class="control">
+    <span>攻撃</span>
+    <button class="skill-btn" onclick="setSkill('atkSkill', 1)">心得1</button>
+    <button class="skill-btn" onclick="setSkill('atkSkill', 2)">心得2</button>
+    <button class="skill-btn" onclick="setSkill('atkSkill', 3)">心得3</button>
+    <span class="value" id="atkSkillDisplay">0</span>
+    <input type="hidden" id="atkSkill" value="0">
+  </div>
+  <div class="control">
+    <span>守備</span>
+    <button class="skill-btn" onclick="setSkill('defSkill', 1)">心得1</button>
+    <button class="skill-btn" onclick="setSkill('defSkill', 2)">心得2</button>
+    <button class="skill-btn" onclick="setSkill('defSkill', 3)">心得3</button>
+    <span class="value" id="defSkillDisplay">0</span>
+    <input type="hidden" id="defSkill" value="0">
+  </div>
+  <div class="control">
+    <span>素早さ</span>
+    <button class="skill-btn" onclick="setSkill('spdSkill', 1)">心得1</button>
+    <button class="skill-btn" onclick="setSkill('spdSkill', 2)">心得2</button>
+    <button class="skill-btn" onclick="setSkill('spdSkill', 3)">心得3</button>
+    <span class="value" id="spdSkillDisplay">0</span>
+    <input type="hidden" id="spdSkill" value="0">
+  </div>
+  <div class="control">
+    <span>🔥魔法攻撃</span>
+    <button class="skill-btn" onclick="setSkill('magicAtkSkill', 1)">心得1</button>
+    <button class="skill-btn" onclick="setSkill('magicAtkSkill', 2)">心得2</button>
+    <button class="skill-btn" onclick="setSkill('magicAtkSkill', 3)">心得3</button>
+    <span class="value" id="magicAtkSkillDisplay">0</span>
+    <input type="hidden" id="magicAtkSkill" value="0">
+  </div>
+  <div class="control">
+    <span>🔮魔法防御</span>
+    <button class="skill-btn" onclick="setSkill('magicDefSkill', 1)">心得1</button>
+    <button class="skill-btn" onclick="setSkill('magicDefSkill', 2)">心得2</button>
+    <button class="skill-btn" onclick="setSkill('magicDefSkill', 3)">心得3</button>
+    <span class="value" id="magicDefSkillDisplay">0</span>
+    <input type="hidden" id="magicDefSkill" value="0">
+  </div>
+  <div style="text-align:center; margin-top:12px;">
+    <button onclick="resetSkills()" style="background:#ff6b6b; color:#fff; padding:10px 20px; border:none; border-radius:8px; font-weight:bold;">心得リセット</button>
+  </div>
 </div>
 
 <div class="note">
-※ 編集後③でJavaScriptを貼り付けます
+  ※ 加護ボーナスは (Lv - 1)<br>
+  ※ コスト計算はシミュレーター2準拠（ゴールド＋金ぶる）<br>
+  ※ 悪魔祈りは同時に1つの試験のみ有効
 </div>
+
 <script>
-
 const exams = {
-  first:{
-    name:"一次試験",
-    mult:1,
-    base:[5,5,5,5],
-    max:[22,22,22,22]
-  },
-
-  second:{
-    name:"二次試験",
-    mult:2,
-    base:[7,7,7,7],
-    max:[24,24,24,24]
-  },
-
-  final:{
-    name:"最終試験",
-    mult:3,
-    base:[15,15,15,15],
-    max:[32,32,32,32]
-  }
+  first: { name: "一次試験", mult: 1, base: [5,5,5,5] },
+  second: { name: "二次試験", mult: 2, base: [7,7,7,7] },
+  final: { name: "最終試験", mult: 3, base: [15,15,15,15] }
 };
 
-const stats = [
-  "HP",
-  "攻撃",
-  "守備",
-  "素早さ"
+const kagoCosts = [
+  0, 100, 500, 1000, 1500, 2000, 3000, 4000, 5000,
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 ];
 
-function syncBase(type){
-
-  const display =
-  document.getElementById(
-    "base" + type + "Display"
-  );
-
-  const hidden =
-  document.getElementById(
-    "base" + type
-  );
-
-  let val =
-  parseInt(display.value) || 0;
-
-  val =
-  Math.max(
-    0,
-    Math.min(999,val)
-  );
-
+function syncBase(type) {
+  const display = document.getElementById("base" + type + "Display");
+  const hidden = document.getElementById("base" + type);
+  let val = parseInt(display.value) || 0;
+  val = Math.max(0, Math.min(999, val));
   display.value = val;
   hidden.value = val;
-
   updateAll();
 }
 
-function changeBase(type,delta){
-
-  const id =
-  "base" + type;
-
-  const displayId =
-  id + "Display";
-
-  let val =
-  parseInt(
-    document.getElementById(id)
-    .value
-  ) || 0;
-
-  val =
-  Math.max(
-    0,
-    Math.min(
-      999,
-      val + delta
-    )
-  );
-
-  document.getElementById(id)
-    .value = val;
-
-  document.getElementById(displayId)
-    .value = val;
-
+function changeBase(type, delta) {
+  const id = "base" + type;
+  const displayId = id + "Display";
+  let val = parseInt(document.getElementById(id).value) || 0;
+  val = Math.max(0, Math.min(999, val + delta));
+  document.getElementById(id).value = val;
+  document.getElementById(displayId).value = val;
   updateAll();
 }
 
-function changeKago(type,delta){
-
-  const id =
-  "kago" + type;
-
-  const displayId =
-  id + "Display";
-
-  let lv =
-  parseInt(
-    document.getElementById(id)
-    .value
-  ) || 1;
-
-  lv =
-  Math.max(
-    1,
-    Math.min(
-      18,
-      lv + delta
-    )
-  );
-
-  document.getElementById(id)
-  .value = lv;
-
-  document.getElementById(displayId)
-  .textContent = lv;
-
+function changeKago(type, delta) {
+  const id = "kago" + type;
+  const displayId = id + "Display";
+  let lv = parseInt(document.getElementById(id).value) || 1;
+  lv = Math.max(1, Math.min(18, lv + delta));
+  document.getElementById(id).value = lv;
+  document.getElementById(displayId).textContent = lv;
   updateAll();
 }
 
-function changeExamLv(stage,delta){
-
-  ["first","second","final"]
-  .forEach(s=>{
-
-    if(s!==stage){
-
-      document.getElementById(
-        s + "Lv"
-      ).value = 0;
-
-      document.getElementById(
-        s + "LvDisplay"
-      ).textContent = 0;
+function changeExamLv(stage, delta) {
+  ["first", "second", "final"].forEach(s => {
+    if (s !== stage) {
+      document.getElementById(s + "Lv").value = 0;
+      document.getElementById(s + "LvDisplay").textContent = 0;
     }
   });
-
-  const id =
-  stage + "Lv";
-
-  const displayId =
-  id + "Display";
-
-  let lv =
-  parseInt(
-    document.getElementById(id)
-    .value
-  ) || 0;
-
-  lv =
-  Math.max(
-    0,
-    Math.min(
-      30,
-      lv + delta
-    )
-  );
-
-  document.getElementById(id)
-    .value = lv;
-
-  document.getElementById(displayId)
-    .textContent = lv;
-
+  const id = stage + "Lv";
+  const displayId = id + "Display";
+  let lv = parseInt(document.getElementById(id).value) || 0;
+  lv = Math.max(0, Math.min(30, lv + delta));
+  document.getElementById(id).value = lv;
+  document.getElementById(displayId).textContent = lv;
   updateAll();
 }
 
-function setSkill(id,level){
-
-  document.getElementById(id)
-    .value = level;
-
-  document.getElementById(
-    id + "Display"
-  ).textContent = level;
-
+function setSkill(id, level) {
+  document.getElementById(id).value = level;
+  document.getElementById(id + "Display").textContent = level;
   updateAll();
 }
 
-function magicBonus(level){
+function resetSkills() {
+  ["hpSkill", "atkSkill", "defSkill", "spdSkill", "magicAtkSkill", "magicDefSkill"].forEach(id => {
+    document.getElementById(id).value = 0;
+    document.getElementById(id + "Display").textContent = 0;
+  });
+  updateAll();
+}
 
-  if(level===1) return 20;
-  if(level===2) return 35;
-  if(level===3) return 50;
-
+function magicBonus(level) {
+  if (level === 1) return 20;
+  if (level === 2) return 35;
+  if (level === 3) return 50;
   return 0;
 }
 
-function calcKagoCost(lv){
-
+function calcKagoCost(lv) {
   let gold = 0;
-
-  for(let i=2;i<=lv;i++){
-
-    if(i===2) gold += 100;
-    else if(i===3) gold += 500;
-    else if(i===4) gold += 1000;
-    else if(i===5) gold += 1500;
-    else if(i===6) gold += 2000;
-    else if(i===7) gold += 3000;
-    else if(i===8) gold += 4000;
-    else if(i===9) gold += 5000;
-    else gold += 10000;
+  let kinburu = 0;
+  for (let i = 1; i <= lv; i++) {
+    if (i <= 8) gold += kagoCosts[i];
+    else kinburu += kagoCosts[i];
   }
-
-  return gold;
+  return { gold, kinburu };
 }
 
-function updateAll(){
-
+function updateAll() {
   const kago = [
-
-    parseInt(
-      document.getElementById(
-        "kagoHp"
-      ).value
-    ) || 1,
-
-    parseInt(
-      document.getElementById(
-        "kagoAtk"
-      ).value
-    ) || 1,
-
-    parseInt(
-      document.getElementById(
-        "kagoDef"
-      ).value
-    ) || 1,
-
-    parseInt(
-      document.getElementById(
-        "kagoSpd"
-      ).value
-    ) || 1
-
+    parseInt(document.getElementById("kagoHp").value) || 1,
+    parseInt(document.getElementById("kagoAtk").value) || 1,
+    parseInt(document.getElementById("kagoDef").value) || 1,
+    parseInt(document.getElementById("kagoSpd").value) || 1
   ];
 
-  document.getElementById(
-    "kagoHpBonus"
-  ).textContent =
-  kago[0]-1;
+  document.getElementById("kagoHpBonus").textContent = kago[0] - 1;
+  document.getElementById("kagoAtkBonus").textContent = kago[1] - 1;
+  document.getElementById("kagoDefBonus").textContent = kago[2] - 1;
+  document.getElementById("kagoSpdBonus").textContent = kago[3] - 1;
 
-  document.getElementById(
-    "kagoAtkBonus"
-  ).textContent =
-  kago[1]-1;
+  let totalGold = 0;
+  let totalKin = 0;
+  const names = ["体力", "力", "守り", "速さ"];
+  let costText = "【加護コスト】\n";
+  kago.forEach((lv, i) => {
+    const c = calcKagoCost(lv);
+    totalGold += c.gold;
+    totalKin += c.kinburu;
+    costText += `${names[i]}: Lv.${lv} → ゴールド ${c.gold.toLocaleString()} / 金ぶる ${c.kinburu}\n`;
+  });
+  costText += `\n合計: ゴールド ${totalGold.toLocaleString()} / 金ぶる ${totalKin}`;
+  document.getElementById("kagoCost").textContent = costText;
 
-  document.getElementById(
-    "kagoDefBonus"
-  ).textContent =
-  kago[2]-1;
+  const baseStatus = [
+    parseInt(document.getElementById("baseHp").value) || 30,
+    parseInt(document.getElementById("baseAtk").value) || 30,
+    parseInt(document.getElementById("baseDef").value) || 30,
+    parseInt(document.getElementById("baseSpd").value) || 30
+  ];
 
-  document.getElementById(
-    "kagoSpdBonus"
-  ).textContent =
-  kago[3]-1;
-
-  const totalCost =
-    calcKagoCost(kago[0]) +
-    calcKagoCost(kago[1]) +
-    calcKagoCost(kago[2]) +
-    calcKagoCost(kago[3]);
-
-  document.getElementById(
-    "kagoCost"
-  ).innerHTML =
-  "加護総コスト : " +
-  totalCost.toLocaleString() +
-  " ゴールド";
-
-  Object.keys(exams)
-  .forEach(key=>{
-
-    const exam =
-    exams[key];
-
-    const lv =
-    parseInt(
-      document.getElementById(
-        key + "Lv"
-      ).value
-    ) || 0;
-
-    const bonus =
-    lv * exam.mult;
-
-    const baseStatus = [
-
-      parseInt(
-        document.getElementById(
-          "baseHp"
-        ).value
-      ) || 30,
-
-      parseInt(
-        document.getElementById(
-          "baseAtk"
-        ).value
-      ) || 30,
-
-      parseInt(
-        document.getElementById(
-          "baseDef"
-        ).value
-      ) || 30,
-
-      parseInt(
-        document.getElementById(
-          "baseSpd"
-        ).value
-      ) || 30
-
-    ];
+  Object.keys(exams).forEach(key => {
+    const exam = exams[key];
+    const lv = parseInt(document.getElementById(key + "Lv").value) || 0;
+    const bonus = lv * exam.mult;
 
     const finalStatus = [];
-
-    for(let i=0;i<4;i++){
-
-      const gain =
-        exam.base[i] +
-        bonus +
-        (kago[i]-1);
-
-      finalStatus.push(
-        baseStatus[i] + gain
-      );
+    for (let i = 0; i < 4; i++) {
+      const gain = exam.base[i] + bonus + (kago[i] - 1);
+      finalStatus.push(baseStatus[i] + gain);
     }
 
-    const hpSkill =
-    parseInt(
-      document.getElementById(
-        "hpSkill"
-      ).value
-    ) || 0;
+    const hpSkill = parseInt(document.getElementById("hpSkill").value) || 0;
+    const atkSkill = parseInt(document.getElementById("atkSkill").value) || 0;
+    const defSkill = parseInt(document.getElementById("defSkill").value) || 0;
+    const spdSkill = parseInt(document.getElementById("spdSkill").value) || 0;
+    const magicAtkSkill = parseInt(document.getElementById("magicAtkSkill").value) || 0;
+    const magicDefSkill = parseInt(document.getElementById("magicDefSkill").value) || 0;
 
-    const atkSkill =
-    parseInt(
-      document.getElementById(
-        "atkSkill"
-      ).value
-    ) || 0;
+    const finalHp = finalStatus[0] + hpSkill * 10;
+    const finalAtk = finalStatus[1] + atkSkill * 10;
+    const finalDef = finalStatus[2] + defSkill * 10;
+    const finalSpd = finalStatus[3] + spdSkill * 10;
+    const finalMagicAtk = magicBonus(magicAtkSkill);
+    const finalMagicDef = magicBonus(magicDefSkill);
 
-    const defSkill =
-    parseInt(
-      document.getElementById(
-        "defSkill"
-      ).value
-    ) || 0;
+    const totalPower = finalHp + finalAtk + finalDef + finalSpd + finalMagicAtk + finalMagicDef;
+    const approxPower = Math.round(totalPower * 1.5);
 
-    const spdSkill =
-    parseInt(
-      document.getElementById(
-        "spdSkill"
-      ).value
-    ) || 0;
-
-    const magicAtkSkill =
-    parseInt(
-      document.getElementById(
-        "magicAtkSkill"
-      ).value
-    ) || 0;
-
-    const magicDefSkill =
-    parseInt(
-      document.getElementById(
-        "magicDefSkill"
-      ).value
-    ) || 0;
-
-    const finalHp =
-      finalStatus[0] +
-      hpSkill*10;
-
-    const finalAtk =
-      finalStatus[1] +
-      atkSkill*10;
-
-    const finalDef =
-      finalStatus[2] +
-      defSkill*10;
-
-    const finalSpd =
-      finalStatus[3] +
-      spdSkill*10;
-
-    const finalMagicAtk =
-      magicBonus(
-        magicAtkSkill
-      );
-
-    const finalMagicDef =
-      magicBonus(
-        magicDefSkill
-      );
-
-    const totalPower =
-
-      finalHp +
-      finalAtk +
-      finalDef +
-      finalSpd +
-      finalMagicAtk +
-      finalMagicDef;
-
-    const approxPower =
-      Math.round(
-        totalPower * 1.5
-      );
-
-    document.getElementById(
-      key + "Result"
-    ).innerHTML =
-
-`
-<b>${exam.name}</b><br><br>
-
+    document.getElementById(key + "Result").innerHTML = `
+<b>${exam.name}</b><br>
+悪魔祈り ${lv} × ${exam.mult} = ボーナス ${bonus}<br><br>
 HP : ${finalHp}<br>
 攻撃 : ${finalAtk}<br>
 守備 : ${finalDef}<br>
 素早さ : ${finalSpd}<br>
 魔法攻撃 : ${finalMagicAtk}<br>
 魔法防御 : ${finalMagicDef}<br>
-
-<div class="power-box">
-概算戦闘力 :
-${approxPower}
-</div>
+<div class="power-box">概算戦闘力 : ${approxPower}</div>
 `;
   });
 }
 
 updateAll();
 
+// 動的ページ遷移
+document.getElementById("returnBtn").addEventListener("click", function() {
+  window.location.href = "index.html";
+});
 </script>
-
 </body>
 </html>
