@@ -72,6 +72,7 @@ button {
   height: 46px !important;
   font-size: 13px;
 }
+.skill-bonus { min-width: 48px; color: #ffe7a3; font-weight: bold; }
 .base-status { background: #a8d8ea; color: #1a3a4a; }
 .base-status h2 { color: #1a3a4a; }
 .base-status input {
@@ -419,6 +420,7 @@ body::after {
     <button class="skill-btn" onclick="setSkill('hpSkill', 2)">心得2</button>
     <button class="skill-btn" onclick="setSkill('hpSkill', 3)">心得3</button>
     <span class="value" id="hpSkillDisplay">0</span>
+    <span class="skill-bonus" id="hpSkillBonus">(+0)</span>
     <input type="hidden" id="upHp" value="0">
     <input type="hidden" id="hpSkill" value="0">
   </div>
@@ -432,6 +434,7 @@ body::after {
     <button class="skill-btn" onclick="setSkill('atkSkill', 2)">心得2</button>
     <button class="skill-btn" onclick="setSkill('atkSkill', 3)">心得3</button>
     <span class="value" id="atkSkillDisplay">0</span>
+    <span class="skill-bonus" id="atkSkillBonus">(+0)</span>
     <input type="hidden" id="upAtk" value="0">
     <input type="hidden" id="atkSkill" value="0">
   </div>
@@ -445,6 +448,7 @@ body::after {
     <button class="skill-btn" onclick="setSkill('defSkill', 2)">心得2</button>
     <button class="skill-btn" onclick="setSkill('defSkill', 3)">心得3</button>
     <span class="value" id="defSkillDisplay">0</span>
+    <span class="skill-bonus" id="defSkillBonus">(+0)</span>
     <input type="hidden" id="upDef" value="0">
     <input type="hidden" id="defSkill" value="0">
   </div>
@@ -458,8 +462,27 @@ body::after {
     <button class="skill-btn" onclick="setSkill('spdSkill', 2)">心得2</button>
     <button class="skill-btn" onclick="setSkill('spdSkill', 3)">心得3</button>
     <span class="value" id="spdSkillDisplay">0</span>
+    <span class="skill-bonus" id="spdSkillBonus">(+0)</span>
     <input type="hidden" id="upSpd" value="0">
     <input type="hidden" id="spdSkill" value="0">
+  </div>
+  <div class="control">
+    <span>魔法攻撃</span>
+    <span class="skill-break" aria-hidden="true"></span><button class="skill-btn" onclick="setSkill('matkSkill', 1)">心得1</button>
+    <button class="skill-btn" onclick="setSkill('matkSkill', 2)">心得2</button>
+    <button class="skill-btn" onclick="setSkill('matkSkill', 3)">心得3</button>
+    <span class="value" id="matkSkillDisplay">0</span>
+    <span class="skill-bonus" id="matkSkillBonus">(+0)</span>
+    <input type="hidden" id="matkSkill" value="0">
+  </div>
+  <div class="control">
+    <span>魔法防御</span>
+    <span class="skill-break" aria-hidden="true"></span><button class="skill-btn" onclick="setSkill('mdefSkill', 1)">心得1</button>
+    <button class="skill-btn" onclick="setSkill('mdefSkill', 2)">心得2</button>
+    <button class="skill-btn" onclick="setSkill('mdefSkill', 3)">心得3</button>
+    <span class="value" id="mdefSkillDisplay">0</span>
+    <span class="skill-bonus" id="mdefSkillBonus">(+0)</span>
+    <input type="hidden" id="mdefSkill" value="0">
   </div>
   <div style="text-align:center; margin-top:12px;">
     <button onclick="resetSkills()" style="background:#ff6b6b; color:#fff; padding:8px 16px; border:none; border-radius:8px; font-weight:bold;">心得リセット</button>
@@ -555,11 +578,19 @@ function setSkill(id, level) {
 }
 
 function resetSkills() {
-  ["hpSkill", "atkSkill", "defSkill", "spdSkill"].forEach(id => {
+  ["hpSkill", "atkSkill", "defSkill", "spdSkill", "matkSkill", "mdefSkill"].forEach(id => {
     document.getElementById(id).value = 0;
     document.getElementById(id + "Display").textContent = 0;
+    document.getElementById(id + "Bonus").textContent = "(+0)";
   });
   updateAll();
+}
+
+// HP・攻撃・守備・素早さは各レベル+10。
+// 魔法攻撃・魔法防御はLv.1で+20、Lv.2以降は1レベルごとに+15。
+function getSkillBonus(level, firstLevelBonus, nextLevelBonus) {
+  if (level <= 0) return 0;
+  return firstLevelBonus + (level - 1) * nextLevelBonus;
 }
 
 function getProbabilities() {
@@ -647,11 +678,26 @@ function updateAll() {
       text += `  ${s}: ${pct}% → 最終 ${finalStatus} (固定+${fixed} ＋ ごほうび+${bonus})\n`;
     });
 
-    const hpSkill = parseInt(document.getElementById("hpSkill").value) || 0;
-    const atkSkill = parseInt(document.getElementById("atkSkill").value) || 0;
-    const defSkill = parseInt(document.getElementById("defSkill").value) || 0;
-    const spdSkill = parseInt(document.getElementById("spdSkill").value) || 0;
-    const skillBonus = hpSkill * 40 + atkSkill * 35 + defSkill * 25 + spdSkill * 20;
+    const skillLevels = {
+      hpSkill: parseInt(document.getElementById("hpSkill").value) || 0,
+      atkSkill: parseInt(document.getElementById("atkSkill").value) || 0,
+      defSkill: parseInt(document.getElementById("defSkill").value) || 0,
+      spdSkill: parseInt(document.getElementById("spdSkill").value) || 0,
+      matkSkill: parseInt(document.getElementById("matkSkill").value) || 0,
+      mdefSkill: parseInt(document.getElementById("mdefSkill").value) || 0
+    };
+    const skillBonuses = {
+      hpSkill: getSkillBonus(skillLevels.hpSkill, 10, 10),
+      atkSkill: getSkillBonus(skillLevels.atkSkill, 10, 10),
+      defSkill: getSkillBonus(skillLevels.defSkill, 10, 10),
+      spdSkill: getSkillBonus(skillLevels.spdSkill, 10, 10),
+      matkSkill: getSkillBonus(skillLevels.matkSkill, 20, 15),
+      mdefSkill: getSkillBonus(skillLevels.mdefSkill, 20, 15)
+    };
+    Object.keys(skillBonuses).forEach(id => {
+      document.getElementById(id + "Bonus").textContent = `(+${skillBonuses[id]})`;
+    });
+    const skillBonus = Object.values(skillBonuses).reduce((sum, value) => sum + value, 0);
 
     // 簡易戦闘力（参考・ごほうびが均等に振られた場合の目安）
     let statusSum = 0;
