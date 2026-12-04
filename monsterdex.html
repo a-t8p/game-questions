@@ -388,42 +388,38 @@ function importText(event){
   reader.readAsText(file);
 }
 function exportHTML(){
+  // 現在の編集データをHTML内の初期データへ確実に埋め込む
+  const data = JSON.stringify(monsters).replace(/</g, '\\u003c');
+  let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
-  const data = JSON.stringify(monsters)
-    .replace(/</g,'\\u003c');
-
-  let html =
-    '<!DOCTYPE html>\n' +
-    document.documentElement.outerHTML;
-
-  html = html.replace(
-    /const EMBEDDED_MONSTERS\s*=\s*\[[\s\S]*?\];/,
-    'const EMBEDDED_MONSTERS = ' + data + ';'
-  );
-
-  downloadFile(
-    'monsterdex.html',
-    html,
-    'text/html;charset=utf-8'
-  );
-}
-
-// 起動時に保存データがあれば読み込む
+  // 配列の内容や長さに依存せず、埋め込みデータ宣言を置き換える
+  const declaration = /const EMBEDDED_MONSTERS\s*=\s*[\s\S]*?;\s*(?=\n)/;
+  if(!declaration.test(html)){
+    alert('埋め込みデータの位置が見つかりません。HTMLを書き出せませんでした。');
+    return;
+  }
+  html = html.replace(declaration, () => 'const EMBEDDED_MONSTERS = ' + data + ';');
+  downloadFile('monsterdex.html', html, 'text/html;charset=utf-8');
+}// 起動時：同じブラウザの編集内容を維持しつつ、新しいHTMLのデータを反映する
+let saved = null;
 try{
-  const saved = localStorage.getItem("monsterdex_data");
+  saved = localStorage.getItem("monsterdex_data");
   if(saved){
     const parsed = JSON.parse(saved);
     if(Array.isArray(parsed)) monsters = parsed;
   }
 }catch(e){}
-// 書き出したHTMLでは、埋め込みデータを優先して表示する。
+
+// 書き出されたHTMLのデータが更新されていれば、その新しいデータを優先する。
+// 初回アクセスで保存データがない場合も、HTML内のデータを読み込む。
 if(Array.isArray(EMBEDDED_MONSTERS)) {
   const fingerprint = JSON.stringify(EMBEDDED_MONSTERS);
-  const lastEmbedded = localStorage.getItem('monsterdex_embedded_version');
-  if(lastEmbedded !== fingerprint){
+  let lastEmbedded = null;
+  try{ lastEmbedded = localStorage.getItem("monsterdex_embedded_version"); }catch(e){}
+  if(!saved || lastEmbedded !== fingerprint){
     monsters = EMBEDDED_MONSTERS;
     saveData();
-    try{localStorage.setItem('monsterdex_embedded_version', fingerprint)}catch(e){}
+    try{ localStorage.setItem("monsterdex_embedded_version", fingerprint); }catch(e){}
   }
 }
 
